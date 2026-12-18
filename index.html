@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORCEIN LAB — тренажёр по гистологии</title>
+<meta name="description" content="ORCEIN LAB — тренажёр для подготовки к тестам по гистологии: темы с фотографиями препаратов, работа над ошибками, история попыток, русский, казахский и английский языки.">
+<style>
+  :root { --ink:#172c28; --ink2:#22403a; --mint:#b7dcc6; --paper:#f4f7f5; --text:#1d2b27; --muted:#5f6f69; --accent:#c9972b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; color:var(--text); background:var(--paper); line-height:1.6; }
+  a { color:inherit; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  header.hero { background:radial-gradient(ellipse at top,#2b4b40,var(--ink) 65%,#101e1a); color:#eaf5ed; padding:28px 0 64px; }
+  nav { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .logo { font-weight:800; letter-spacing:.08em; font-size:18px; text-decoration:none; }
+  .logo span { color:var(--accent); }
+  nav .links a { margin-left:18px; font-size:14px; color:#cfe5d8; text-decoration:none; }
+  nav .links a:hover { color:#fff; }
+  .hero h1 { font-size:clamp(30px,6vw,48px); line-height:1.15; margin:56px 0 16px; max-width:720px; }
+  .hero p.lead { font-size:clamp(16px,2.4vw,19px); color:#cfe5d8; max-width:640px; margin:0 0 28px; }
+  .btn { display:inline-block; padding:14px 22px; border-radius:10px; font-weight:700; text-decoration:none; font-size:15px; }
+  .btn.primary { background:#eaf5ed; color:var(--ink); }
+  .btn.ghost { border:1px solid #b7dcc677; color:#eaf5ed; margin-left:8px; }
+  section { padding:56px 0; }
+  h2 { font-size:clamp(24px,4vw,32px); margin:0 0 24px; color:var(--ink); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .card { background:#fff; border-radius:14px; padding:20px; box-shadow:0 2px 10px #0000000a; }
+  .card h3 { margin:0 0 6px; font-size:17px; color:var(--ink); }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  .steps { counter-reset:s; list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+  .steps li { counter-increment:s; background:#fff; border-radius:14px; padding:16px 18px 16px 64px; position:relative; box-shadow:0 2px 10px #0000000a; }
+  .steps li::before { content:counter(s); position:absolute; left:18px; top:14px; width:32px; height:32px; border-radius:50%; background:var(--ink); color:#eaf5ed; display:flex; align-items:center; justify-content:center; font-weight:700; }
+  .dark { background:var(--ink); color:#eaf5ed; }
+  .dark h2 { color:#eaf5ed; }
+  .dark p { color:#cfe5d8; }
+  footer { background:#101e1a; color:#9fb9ac; font-size:14px; padding:28px 0; }
+  footer a { color:#cfe5d8; margin-right:16px; }
+  @media (max-width:560px) { nav .links a { margin:0 14px 0 0; } .btn.ghost { margin:10px 0 0; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="./">ORCEIN <span>LAB</span></a>
+      <div class="links">
+        <a href="#features">Возможности</a>
+        <a href="#access">Как получить доступ</a>
+        <a href="privacy.html">Конфиденциальность</a>
+      </div>
+    </nav>
+    <h1>Тренажёр по гистологии, который запоминает ваши ошибки</h1>
+    <p class="lead">Тесты по темам с фотографиями препаратов, работа над ошибками и история попыток — чтобы готовиться к рубежным контролям и экзамену спокойно и по делу.</p>
+    <a class="btn primary" href="https://t.me/OrseinVanGieson_bot">Получить доступ в Telegram</a>
+    <a class="btn ghost" href="#features">Подробнее</a>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Что внутри</h2>
+    <div class="grid">
+      <div class="card"><h3>Темы Histology II</h3><p>Нервная система, сердечно-сосудистая система и другие темы курса — с фотографиями препаратов и увеличением снимков.</p></div>
+      <div class="card"><h3>Три режима</h3><p>Полный тест по порядку, перемешанный вариант и «Случайные 20» для быстрой проверки перед парой.</p></div>
+      <div class="card"><h3>Работа над ошибками</h3><p>После теста можно отдельно пройти только те вопросы, в которых были ошибки, пока они не будут решены.</p></div>
+      <div class="card"><h3>Прогресс сохраняется</h3><p>Можно закрыть тест и продолжить с того же места на телефоне или компьютере. История попыток всегда под рукой.</p></div>
+      <div class="card"><h3>Три языка</h3><p>Тесты на русском, казахском и английском. Купленная тема открывается сразу на всех языках.</p></div>
+      <div class="card"><h3>Достижения</h3><p>Коллекции наград и титулы за честную подготовку — небольшой повод вернуться к повторению.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="access" class="dark">
+  <div class="wrap">
+    <h2>Как получить доступ</h2>
+    <ol class="steps" style="color:var(--text)">
+      <li>Напишите боту <a href="https://t.me/OrseinVanGieson_bot">@OrseinVanGieson_bot</a> и выберите нужные темы.</li>
+      <li>Оплатите переводом через Kaspi по реквизитам и укажите Gmail, через который будете входить. Доступ привязывается к этому аккаунту.</li>
+      <li>Откройте ссылку на приложение и нажмите «Войти через Google».</li>
+    </ol>
+    <p style="margin-top:20px">Вход происходит через Google: мы не получаем и не храним ваш пароль.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Контакты</h2>
+    <p>Telegram: <a href="https://t.me/OrseinVanGieson_bot">@OrseinVanGieson_bot</a><br>Email: <a href="mailto:orceinlab.help@gmail.com">orceinlab.help@gmail.com</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="privacy.html">Политика конфиденциальности</a>
+    <span>© 2026 ORCEIN LAB</span>
+  </div>
+</footer>
+</body>
+</html>
