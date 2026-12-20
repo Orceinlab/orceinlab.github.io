@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <!-- V7.1.1: версия для своего сайта. Вставьте ниже ссылку вашего веб-приложения Apps Script (оканчивается на /exec). -->
+  <!-- V7.1.2: версия для своего сайта. Вставьте ниже ссылку вашего веб-приложения Apps Script (оканчивается на /exec). -->
   <script>window.ORCEIN_API_URL='https://script.google.com/macros/s/AKfycbwmTzZH8BtXCPvtUwCoZsHQABQyBGF896_bA0sB6VZvBl0XDJswyf4OPhpwkfK9Pe4bmQ/exec';</script>
   <title>ORCEIN LAB — Study Mode</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -831,7 +831,7 @@ header h1,.lab-brand,.nav-brand {font-family:'Unbounded','Onest',Arial,sans-seri
 
   <header>
     <h1>ORCEIN LAB</h1>
-    <div class="app-version">Histology — Study Mode V7.1.1 · <a href="#" onclick="showDisclaimer();return false;">Важно знать</a></div>
+    <div class="app-version">Histology — Study Mode V7.1.2 · <a href="#" onclick="showDisclaimer();return false;">Важно знать</a></div>
     <div id="stats"></div>
     <progress id="progress" value="0" max="100"></progress>
   </header>
@@ -1367,7 +1367,7 @@ const I18N_WORDS=[
 ['Группа','Топ','Group'],['Группа · общий','Топ · жалпы','Group · overall'],['Группа · неделя','Топ · апта','Group · week'],
 ['Рейтинг группы появится при следующем обновлении (до 10 минут).','Топ рейтингі келесі жаңартуда пайда болады (10 минутқа дейін).','The group leaderboard will appear at the next update (within 10 minutes).'],
 ['В группе пока нет результатов.','Топта әзірге нәтиже жоқ.','No results in the group yet.'],
-['Скопировать код','Кодты көшіру','Copy code'],['Выйти из группы','Топтан шығу','Leave group'],
+['Авторизация успешна!','Авторизация сәтті өтті!','Signed in successfully!'],['Можете закрыть эту вкладку и вернуться к обучению.','Бұл қойындыны жауып, оқуға орала аласыз.','You can close this tab and return to studying.'],['Завершаем вход','Кіруді аяқтаудамыз','Finishing sign-in'],['Авторизация отменена','Авторизация тоқтатылды','Sign-in cancelled'],['Повторите вход.','Қайта кіріңіз.','Please sign in again.'],['Скопировать код','Кодты көшіру','Copy code'],['Выйти из группы','Топтан шығу','Leave group'],
 ['👥 Группа с одногруппниками','👥 Топтастармен топ','👥 Group with classmates'],
 ['Создайте группу и отправьте код одногруппникам — появится отдельный рейтинг только для вас.','Топ құрып, кодты топтастарыңызға жіберіңіз — тек сіздерге арналған жеке рейтинг пайда болады.','Create a group and send the code to your classmates — you will get a leaderboard just for you.'],
 ['Название, например ОМ-24 105','Атауы, мысалы ОМ-24 105','Name, e.g. MD-24 105'],['Название группы','Топ атауы','Group name'],['Код группы','Топ коды','Group code'],
@@ -3970,7 +3970,20 @@ function beginLogin() {
       showConnectionHelp();
     }
 
-  }).getLoginUrl(browserId, secret);
+  }).getLoginUrl(browserId, secret, loginMode());
+}
+// V7.1.2: на своём сайте (https, не Apps Script) Google возвращает на эту же страницу, а не на script.google.com.
+function loginMode(){return (window.ORCEIN_API_URL&&location.protocol==='https:'&&!/(^|\.)google(usercontent)?\.com$/.test(location.hostname))?'web':undefined;}
+// Вкладка, куда Google вернул после входа: передаём code и state серверу и показываем итог.
+function finishWebLogin(){
+ const q=new URLSearchParams(location.search),state=q.get('state'),code=q.get('code'),err=q.get('error');
+ if(!loginMode()||!state||!(code||err))return false;
+ try{history.replaceState(null,'',location.pathname);}catch(_){}
+ startLabLoader('Завершаем вход');
+ const done=(title,msg)=>{stopLabLoader&&stopLabLoader();showLogin(msg);const h=document.querySelector('#loginPanel h2');if(h)h.textContent=title;const intro=document.querySelector('#loginPanel h2+p');if(intro)intro.style.display='none';document.getElementById('loginButton').style.display='none';document.getElementById('stats').textContent='';setTimeout(()=>{try{window.close();}catch(_){}},1500);};
+ google.script.run.withSuccessHandler(r=>done(r&&r.title||'Готово',r&&r.ok?'Можете закрыть эту вкладку и вернуться к обучению.':(r&&r.message||'Повторите вход.')))
+  .withFailureHandler(e=>done('Ошибка авторизации',(e&&e.message)||'Повторите вход.')).completeWebLogin(state,code||undefined,err||undefined);
+ return true;
 }
 
 
@@ -4094,6 +4107,7 @@ function showDisclaimer(){document.getElementById('disclaimerDialog').style.disp
 function initialize() {
   startLabLoader("Проверяем авторизацию");
   if (typeof google === "undefined" || !google.script || !google.script.run) { showConnectionHelp(); return; }
+  if (finishWebLogin()) return; // V7.1.2
   browserId = randomHex();
   try {
     const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null");
