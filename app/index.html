@@ -1,14 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <!-- V7.1.2: версия для своего сайта. Вставьте ниже ссылку вашего веб-приложения Apps Script (оканчивается на /exec). -->
-  <script>window.ORCEIN_API_URL='https://script.google.com/macros/s/AKfycbwmTzZH8BtXCPvtUwCoZsHQABQyBGF896_bA0sB6VZvBl0XDJswyf4OPhpwkfK9Pe4bmQ/exec';</script>
-  <title>ORCEIN LAB — Study Mode</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="ORCEIN LAB">
   <base target="_top">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- V6.5: Onest (весь интерфейс, есть казахские буквы) и Unbounded (только латинский логотип). -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -831,7 +826,7 @@ header h1,.lab-brand,.nav-brand {font-family:'Unbounded','Onest',Arial,sans-seri
 
   <header>
     <h1>ORCEIN LAB</h1>
-    <div class="app-version">Histology — Study Mode V7.1.2 · <a href="#" onclick="showDisclaimer();return false;">Важно знать</a></div>
+    <div class="app-version">Histology — Study Mode V7.1.3 · <a href="#" onclick="showDisclaimer();return false;">Важно знать</a></div>
     <div id="stats"></div>
     <progress id="progress" value="0" max="100"></progress>
   </header>
@@ -1325,7 +1320,7 @@ const I18N_WORDS=[
 ['Локальный выход выполнен, но серверный отзыв сессии не подтверждён.','Құрылғыдан шығу орындалды, бірақ сервердегі сессияның жабылуы расталмады.','Signed out on this device, but the server did not confirm closing the session.'],
 ['Тема:','Безендіру:','Theme:'],
 ['Тема','Безендіру','Theme'],
-['баллов','ұпай','points'],['балла','ұпай','points'],['балл','ұпай','point'],['ответов','жауап','answers'],['ответа','жауап','answers'],['ответ','жауап','answer'],
+['· код','· коды','· code'],['баллов','ұпай','points'],['балла','ұпай','points'],['балл','ұпай','point'],['ответов','жауап','answers'],['ответа','жауап','answers'],['ответ','жауап','answer'],
 ['Тема оформления','Безендіру тақырыбы','Theme'],
 ['✓ Тема сохранена','✓ Тақырып сақталды','✓ Theme saved'],
 ['Тема выбрана только на этом устройстве: не удалось сохранить на сервере.','Тақырып тек осы құрылғыда таңдалды: серверге сақтау мүмкін болмады.','The theme is set on this device only: it could not be saved on the server.'],
@@ -1498,7 +1493,7 @@ const I18N_PARTS=[
 ['Показан сохранённый рейтинг: ','Сақталған рейтинг көрсетілді: ','Showing the saved leaderboard: '],
 ['Не удалось сохранить: ','Сақтау мүмкін болмады: ','Could not save: '],
 ['Задание ','Тапсырма ','Question '],['Изучено: ','Оқылды: ','Studied: '],['Верно: ','Дұрыс: ','Correct: '],
-[' | Ошибок: ',' | Қате: ',' | Wrong: '],[' | Точность: ',' | Дәлдік: ',' | Accuracy: '],[' дн.',' күн',' d'],['сегодня ','бүгін ','today '],['Серия дней: ','Күндер сериясы: ','Day streak: '],[' верных ответов в день. Рекорд: ',' дұрыс жауап күніне. Рекорд: ',' correct answers a day. Best: '],['🔥 День засчитан · серия ','🔥 Күн есептелді · серия ','🔥 Day counted · streak '],[' · участников: ',' · қатысушылар: ',' · members: '],[' · код ',' · коды ',' · code '],['Выйти из группы «','«','Leave the group “'],['»?','» тобынан шығасыз ба?','”?'],['».','» тобындасыз.','”.'],['Группа создана. Отправьте одногруппникам код ','Топ құрылды. Топтастарыңызға кодты жіберіңіз: ','Group created. Send your classmates the code '],['Вы в группе «','Сіз «','You are in the group “'],['Код ','Код ','Code '],[' скопирован.',' көшірілді.',' copied.'],['Точность: ','Дәлдік: ','Accuracy: '],[' · Лучшая серия: ',' · Ең ұзын серия: ',' · Best streak: '],
+[' | Ошибок: ',' | Қате: ',' | Wrong: '],[' | Точность: ',' | Дәлдік: ',' | Accuracy: '],[' дн.',' күн',' d'],['сегодня ','бүгін ','today '],['Серия дней: ','Күндер сериясы: ','Day streak: '],[' верных ответов в день. Рекорд: ',' дұрыс жауап күніне. Рекорд: ',' correct answers a day. Best: '],['🔥 День засчитан · серия ','🔥 Күн есептелді · серия ','🔥 Day counted · streak '],[' · участников: ',' · қатысушылар: ',' · members: '],[' · код ',' · коды ',' · code '],['· участников: ','· қатысушылар: ','· members: '],['баллов · ','ұпай · ','points · '],['балла · ','ұпай · ','points · '],['балл · ','ұпай · ','point · '],['ответов · ','жауап · ','answers · '],['Выйти из группы «','«','Leave the group “'],['»?','» тобынан шығасыз ба?','”?'],['».','» тобындасыз.','”.'],['Группа создана. Отправьте одногруппникам код ','Топ құрылды. Топтастарыңызға кодты жіберіңіз: ','Group created. Send your classmates the code '],['Вы в группе «','Сіз «','You are in the group “'],['Код ','Код ','Code '],[' скопирован.',' көшірілді.',' copied.'],['Точность: ','Дәлдік: ','Accuracy: '],[' · Лучшая серия: ',' · Ең ұзын серия: ',' · Best streak: '],
 [' — в ударе!',' — қызып тұрсың!',' — on fire!'],[' — неудержимо!',' — тоқтату мүмкін емес!',' — unstoppable!'],[' — легенда!',' — аңыз!',' — legendary!'],['Серия ','Серия ','Streak '],[' | Верно: ',' | Дұрыс: ',' | Correct: '],
 ['Пока нет версии на языке «','Әзірге «','No version in “'],['» — показан вариант: ','» тіліндегі нұсқа жоқ — көрсетілгені: ','” yet — showing: '],
 [' · Показаны ранее загруженные данные.',' · Бұрын жүктелген деректер көрсетілді.',' · Showing previously loaded data.'],
