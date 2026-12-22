@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <!-- V7.1.3: версия для своего сайта. Ниже — ссылка вашего веб-приложения Apps Script (оканчивается на /exec). -->
+  <!-- V7.2: версия для своего сайта. Ниже — ссылка вашего веб-приложения Apps Script (оканчивается на /exec). -->
   <script>window.ORCEIN_API_URL='https://script.google.com/macros/s/AKfycbwmTzZH8BtXCPvtUwCoZsHQABQyBGF896_bA0sB6VZvBl0XDJswyf4OPhpwkfK9Pe4bmQ/exec';</script>
   <title>ORCEIN LAB — Study Mode</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -798,6 +798,8 @@ header h1,.lab-brand,.nav-brand {font-family:'Unbounded','Onest',Arial,sans-seri
 .streak-chip.is-done {background:rgba(255,130,30,.34)}
 .streak-chip.is-zero {opacity:.7}
 .streak-today {color:#cfe3d7;opacity:.85}
+.remember-row {display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:14px;color:#55635c;cursor:pointer}
+.remember-row input {width:18px;height:18px;accent-color:#2F8F5B;margin:0}
 .lb-board-g h3 {display:block!important;margin:4px 0 10px;font-size:17px}
 .lb-group {margin:8px 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .lb-group-line {flex-basis:100%;font-size:15px}
@@ -831,7 +833,7 @@ header h1,.lab-brand,.nav-brand {font-family:'Unbounded','Onest',Arial,sans-seri
 
   <header>
     <h1>ORCEIN LAB</h1>
-    <div class="app-version">Histology — Study Mode V7.1.3 · <a href="#" onclick="showDisclaimer();return false;">Важно знать</a></div>
+    <div class="app-version">Histology — Study Mode V7.2 · <a href="#" onclick="showDisclaimer();return false;">Важно знать</a></div>
     <div id="stats"></div>
     <progress id="progress" value="0" max="100"></progress>
   </header>
@@ -840,6 +842,7 @@ header h1,.lab-brand,.nav-brand {font-family:'Unbounded','Onest',Arial,sans-seri
     <h2>Вход в ORCEIN LAB</h2>
     <p>Войдите через Google-аккаунт, указанный при покупке.</p>
     <button id="loginButton" class="control" onclick="beginLogin()">Войти через Google</button>
+    <label class="remember-row"><input type="checkbox" id="rememberMe" checked onchange="saveRememberChoice()"> Запомнить меня на этом устройстве (30 дней)</label>
     <p id="loginMessage" role="status"></p>
     <a id="loginLink" target="_blank" rel="noopener noreferrer" style="display:none">Открыть Google для входа</a>
     <p class="disclaimer-note">Тренировочные тесты для самостоятельной подготовки. ORCEIN LAB — независимый проект, не связанный с КазНМУ. Тесты не являются официальными экзаменационными материалами и не гарантируют оценку или сдачу экзамена. <a href="#" onclick="showDisclaimer();return false;">Подробнее</a></p>
@@ -1367,7 +1370,7 @@ const I18N_WORDS=[
 ['Группа','Топ','Group'],['Группа · общий','Топ · жалпы','Group · overall'],['Группа · неделя','Топ · апта','Group · week'],
 ['Рейтинг группы появится при следующем обновлении (до 10 минут).','Топ рейтингі келесі жаңартуда пайда болады (10 минутқа дейін).','The group leaderboard will appear at the next update (within 10 minutes).'],
 ['В группе пока нет результатов.','Топта әзірге нәтиже жоқ.','No results in the group yet.'],
-['Авторизация успешна!','Авторизация сәтті өтті!','Signed in successfully!'],['Можете закрыть эту вкладку и вернуться к обучению.','Бұл қойындыны жауып, оқуға орала аласыз.','You can close this tab and return to studying.'],['Завершаем вход','Кіруді аяқтаудамыз','Finishing sign-in'],['Авторизация отменена','Авторизация тоқтатылды','Sign-in cancelled'],['Повторите вход.','Қайта кіріңіз.','Please sign in again.'],['Скопировать код','Кодты көшіру','Copy code'],['Выйти из группы','Топтан шығу','Leave group'],
+['Авторизация успешна!','Авторизация сәтті өтті!','Signed in successfully!'],['Можете закрыть эту вкладку и вернуться к обучению.','Бұл қойындыны жауып, оқуға орала аласыз.','You can close this tab and return to studying.'],['Завершаем вход','Кіруді аяқтаудамыз','Finishing sign-in'],['Авторизация отменена','Авторизация тоқтатылды','Sign-in cancelled'],['Повторите вход.','Қайта кіріңіз.','Please sign in again.'],[' Запомнить меня на этом устройстве (30 дней)',' Осы құрылғыда есте сақтау (30 күн)',' Remember me on this device (30 days)'],['Запомнить меня на этом устройстве (30 дней)','Осы құрылғыда есте сақтау (30 күн)','Remember me on this device (30 days)'],['Скопировать код','Кодты көшіру','Copy code'],['Выйти из группы','Топтан шығу','Leave group'],
 ['👥 Группа с одногруппниками','👥 Топтастармен топ','👥 Group with classmates'],
 ['Создайте группу и отправьте код одногруппникам — появится отдельный рейтинг только для вас.','Топ құрып, кодты топтастарыңызға жіберіңіз — тек сіздерге арналған жеке рейтинг пайда болады.','Create a group and send the code to your classmates — you will get a leaderboard just for you.'],
 ['Название, например ОМ-24 105','Атауы, мысалы ОМ-24 105','Name, e.g. MD-24 105'],['Название группы','Топ атауы','Group name'],['Код группы','Топ коды','Group code'],
@@ -3426,6 +3429,25 @@ let authVersion = 0;
 let heartbeat = null;
 let checking = false;
 const STORAGE_KEY = "orcein.session.v32";
+// V7.2: «Запомнить меня». Запомненный вход хранится в localStorage (переживает закрытие вкладки), обычный — в sessionStorage.
+let justLoggedIn=false;
+function rememberChosen(){const b=document.getElementById('rememberMe');return !!(b&&b.checked);}
+function saveRememberChoice(){try{localStorage.setItem('orcein_remember',rememberChosen()?'1':'0');}catch(_){}}
+function initRememberChoice(){const b=document.getElementById('rememberMe');if(!b)return;try{b.checked=localStorage.getItem('orcein_remember')!=='0';}catch(_){}}
+function storeSession(remember){
+ const v=JSON.stringify({browserId,token:sessionToken});
+ try{if(remember){localStorage.setItem(STORAGE_KEY,v);sessionStorage.removeItem(STORAGE_KEY);}else{sessionStorage.setItem(STORAGE_KEY,v);localStorage.removeItem(STORAGE_KEY);}}catch(_){}
+}
+function clearStoredSession(){try{sessionStorage.removeItem(STORAGE_KEY);}catch(_){}try{localStorage.removeItem(STORAGE_KEY);}catch(_){}}
+function loadStoredSession(){
+ for(const st of [()=>sessionStorage,()=>localStorage]){
+   try{const saved=JSON.parse(st().getItem(STORAGE_KEY)||'null');if(saved&&/^[a-f0-9]{64}$/.test(saved.browserId)&&/^[a-fA-F0-9-]{72}$/.test(saved.token))return saved;}catch(_){}
+ }
+ return null;
+}
+function storedRemembered(){try{return !!localStorage.getItem(STORAGE_KEY);}catch(_){return false;}}
+// Ошибка связи (нет интернета, сервер не ответил) — не повод выходить из аккаунта.
+function isNetworkError(e){return /NetworkError|network|HTTP 0|timed? ?out|Failed to fetch|Load failed|превышен|Не удалось связаться/i.test(String(e&&e.message||e||''));}
 
 function randomHex() {
   return Array.from(crypto.getRandomValues(new Uint8Array(32)),
@@ -3837,13 +3859,13 @@ function clearMaterials() {
   document.getElementById("progress").value = 0;
 }
 
-function showLogin(message = "") {
+function showLogin(message = "", keepStored = false) {
   authVersion++;
   authorized = false;
   checking = false;
   sessionToken = "";
   clearInterval(heartbeat);
-  try { sessionStorage.removeItem(STORAGE_KEY); } catch (_) {}
+  if (!keepStored) clearStoredSession(); // V7.2: и запомненный вход тоже (кроме вкладки возврата из Google)
   clearMaterials();
   document.getElementById("accountPanel").style.display = "none";
   document.body.classList.remove("signed-in");lbData=null;
@@ -3928,6 +3950,7 @@ function beginLogin() {
         if (result.status === "SUCCESS") {
 
           sessionToken = result.token;
+          justLoggedIn = true; // V7.2
           closePopup();
           verifySession(true);
 
@@ -3980,7 +4003,7 @@ function finishWebLogin(){
  if(!loginMode()||!state||!(code||err))return false;
  try{history.replaceState(null,'',location.pathname);}catch(_){}
  startLabLoader('Завершаем вход');
- const done=(title,msg)=>{stopLabLoader&&stopLabLoader();showLogin(msg);const h=document.querySelector('#loginPanel h2');if(h)h.textContent=title;const intro=document.querySelector('#loginPanel h2+p');if(intro)intro.style.display='none';document.getElementById('loginButton').style.display='none';document.getElementById('stats').textContent='';setTimeout(()=>{try{window.close();}catch(_){}},1500);};
+ const done=(title,msg)=>{stopLabLoader&&stopLabLoader();showLogin(msg,true);const h=document.querySelector('#loginPanel h2');if(h)h.textContent=title;const intro=document.querySelector('#loginPanel h2+p');if(intro)intro.style.display='none';document.getElementById('loginButton').style.display='none';document.getElementById('stats').textContent='';setTimeout(()=>{try{window.close();}catch(_){}},1500);};
  google.script.run.withSuccessHandler(r=>done(r&&r.title||'Готово',r&&r.ok?'Можете закрыть эту вкладку и вернуться к обучению.':(r&&r.message||'Повторите вход.')))
   .withFailureHandler(e=>done('Ошибка авторизации',(e&&e.message)||'Повторите вход.')).completeWebLogin(state,code||undefined,err||undefined);
  return true;
@@ -4002,9 +4025,15 @@ function verifySession(initial = false) {
     }
     if (initial) {
       authorized = true;
-      try {
-        sessionStorage.setItem(STORAGE_KEY, JSON.stringify({browserId, token: sessionToken}));
-      } catch (_) {}
+      // V7.2: после нового входа сохраняем выбор «Запомнить меня» на сервере и в браузере.
+      if (justLoggedIn) {
+        const remember = rememberChosen();
+        storeSession(remember);
+        if (remember) { const t=sessionToken,b=browserId; google.script.run.withFailureHandler(()=>{ if(t===sessionToken) storeSession(false); }).rememberSession(t,b,true); }
+        justLoggedIn = false;
+      } else {
+        storeSession(storedRemembered());
+      }
       document.getElementById("loginPanel").style.display = "none";
       document.getElementById("loginLink").removeAttribute("href");
       document.getElementById("accountPanel").style.display = "flex";
@@ -4017,9 +4046,13 @@ function verifySession(initial = false) {
       const signedIn=authVersion;
       setTimeout(()=>{if(signedIn===authVersion&&authorized)loadAchievements({background:true,force:true});},3000);
     }
-  }).withFailureHandler(() => {
+  }).withFailureHandler(e => {
     if (initial) connectionAnswered();
-    if (version === authVersion) showLogin("Не удалось подтвердить сессию. Войдите снова.");
+    if (version !== authVersion) return;
+    checking = false;
+    // V7.2: при обрыве связи вход не сбрасывается: фоновая проверка просто повторится, а при открытии — «Повторить».
+    if (isNetworkError(e)) { if (initial) { stopLabLoader(); showConnectionHelp(); } return; }
+    showLogin("Не удалось подтвердить сессию. Войдите снова.");
   });
   if(initial)runner.checkProfileSession(sessionToken,browserId);
   else runner.checkSession(sessionToken,browserId);
@@ -4109,15 +4142,14 @@ function initialize() {
   if (typeof google === "undefined" || !google.script || !google.script.run) { showConnectionHelp(); return; }
   if (finishWebLogin()) return; // V7.1.2
   browserId = randomHex();
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null");
-    if (saved && /^[a-f0-9]{64}$/.test(saved.browserId) && /^[a-fA-F0-9-]{72}$/.test(saved.token)) {
-      browserId = saved.browserId;
-      sessionToken = saved.token;
-      verifySession(true);
-      return;
-    }
-  } catch (_) {}
+  initRememberChoice(); // V7.2
+  const saved = loadStoredSession();
+  if (saved) {
+    browserId = saved.browserId;
+    sessionToken = saved.token;
+    verifySession(true);
+    return;
+  }
   showLogin();
 }
 
